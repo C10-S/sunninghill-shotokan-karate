@@ -1035,3 +1035,199 @@ a:hover {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   WhatsApp QR Code Modal (Desktop Phone / WhatsApp Click Handler)
+   ========================================================================== */
+.sk-wa-qr-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: rgba(7, 7, 7, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.sk-wa-qr-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sk-wa-qr-dialog {
+  width: 100%;
+  max-width: 420px;
+  background-color: #141414;
+  color: var(--sk-white);
+  border: 2px solid var(--sk-red);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 28px rgba(200, 16, 46, 0.25);
+  overflow: hidden;
+  transform: translateY(16px) scale(0.96);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sk-wa-qr-backdrop.is-open .sk-wa-qr-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.sk-wa-qr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.35rem;
+  background: linear-gradient(135deg, #1b1b1b 0%, #121212 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sk-wa-qr-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-family: var(--sk-font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--sk-white);
+  letter-spacing: 0.01em;
+}
+
+.sk-wa-qr-title-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #25D366;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(37, 211, 102, 0.4);
+}
+
+.sk-wa-qr-close {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.75);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all var(--sk-transition-fast);
+}
+
+.sk-wa-qr-close:hover {
+  background-color: var(--sk-red);
+  border-color: var(--sk-red);
+  color: var(--sk-white);
+}
+
+.sk-wa-qr-body {
+  padding: 1.5rem 1.35rem 1.35rem;
+  text-align: center;
+}
+
+.sk-wa-qr-contact-name {
+  font-family: var(--sk-font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--sk-white);
+  margin-bottom: 0.15rem;
+}
+
+.sk-wa-qr-phone {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #25D366;
+  margin-bottom: 1rem;
+  letter-spacing: 0.03em;
+}
+
+.sk-wa-qr-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  padding: 14px;
+  border-radius: 14px;
+  border: 3px solid #25D366;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  margin: 0 auto 1.1rem;
+}
+
+.sk-wa-qr-box svg {
+  display: block;
+  width: 220px;
+  height: 220px;
+}
+
+.sk-wa-qr-instructions {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0 auto 1.25rem;
+  max-width: 330px;
+  line-height: 1.5;
+}
+
+.sk-wa-qr-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sk-wa-qr-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  background-color: #25D366;
+  color: #07190e !important;
+  font-family: var(--sk-font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background-color var(--sk-transition-fast), transform var(--sk-transition-fast);
+}
+
+.sk-wa-qr-btn-primary:hover {
+  background-color: #20bd5a;
+  color: #07190e !important;
+  transform: translateY(-1px);
+}
+
+.sk-wa-qr-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--sk-transition-fast), color var(--sk-transition-fast);
+}
+
+.sk-wa-qr-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff !important;
+}
+
